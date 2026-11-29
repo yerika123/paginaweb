@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurea Data | Estadística y Ciencia de Datos</title>
+<style>
+:root{--g1:#0d3b3a;--g2:#176b63;--g3:#2a9d8f;--gold:#c9a24b;--gold2:#e6c878;--cream:#faf7f0;--sand:#f1ebdd;--ink:#1c2a29;--mut:#5d6b69;--bd:#e4dcc9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(13,59,58,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,75,.35)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{color:#fff;font-size:1.45rem;font-weight:700;letter-spacing:.5px}.logo span{color:var(--gold2);font-style:italic}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{color:#dfeceb;font-size:.93rem;letter-spacing:.3px;padding-bottom:3px;border-bottom:2px solid transparent;transition:.25s}
+nav ul a:hover{color:var(--gold2);border-color:var(--gold)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b2a28;padding:13px 28px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:1rem;box-shadow:0 6px 18px rgba(201,162,75,.35);transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,75,.45)}
+.btn.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.o:hover{border-color:var(--gold2);color:var(--gold2)}
+nav .btn{padding:8px 20px;font-size:.88rem}
+@media(max-width:820px){nav ul li:not(:last-child){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:96px 0 90px;background:radial-gradient(circle at 85% 20%,rgba(42,157,143,.55),transparent 45%),linear-gradient(135deg,#0a2e2d,#0d3b3a 55%,#145a54)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kick{color:var(--gold2);letter-spacing:4px;font-size:.78rem;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:12px 0 18px;font-weight:700}
+.hero h1 em{color:var(--gold2)}
+.hero p{font-size:1.1rem;color:#d3e4e2;max-width:520px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.stats b{display:block;font-family:Georgia,serif;font-size:1.9rem;color:var(--gold2)}.stats small{color:#b9d1ce}
+.hero svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+/* sections */
+section{padding:84px 0}
+.alt{background:var(--sand)}
+.title{text-align:center;margin-bottom:46px}
+.title .kick{color:var(--g2)}
+.title h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0 12px;color:var(--g1)}
+.title i{display:block;width:70px;height:3px;margin:0 auto 16px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px}
+.title p{max-width:680px;margin:0 auto;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:28px 26px;box-shadow:0 4px 16px rgba(13,59,58,.06);transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(13,59,58,.14);border-color:var(--gold)}
+.ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g3));color:var(--gold2);display:grid;place-items:center;font-size:1.5rem}
+.card h3{margin:16px 0 8px;font-size:1.2rem;color:var(--g1)}
+.card p{margin:0;color:var(--mut);font-size:.95rem}
+/* equipo */
+.team{margin-top:56px}.team h3{text-align:center;font-size:1.5rem;color:var(--g1);margin:0 0 26px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.m{text-align:center}
+.av{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;padding:5px;background:linear-gradient(135deg,var(--gold),var(--g3));box-shadow:0 10px 24px rgba(13,59,58,.2)}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid #fff;display:block}
+.m h4{margin:0;font-family:Georgia,serif;font-size:1.1rem;color:var(--g1)}.m p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+/* videos */
+.vids{margin-top:56px}.vids h3{text-align:center;font-size:1.5rem;color:var(--g1);margin:0 0 24px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.v{display:block;background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden;transition:.3s}
+.v:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(13,59,58,.15)}
+.th{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.pl{width:62px;height:62px;border-radius:50%;background:var(--gold2);color:var(--g1);display:grid;place-items:center;font-size:1.3rem;padding-left:4px}
+.v b{display:block;padding:14px 18px 2px;color:var(--g1)}.v small{display:block;padding:0 18px 16px;color:var(--mut)}
+/* proceso */
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:58px}
+.steps .card::before{counter-increment:s;content:"0" counter(s);position:absolute;top:14px;left:26px;font-family:Georgia,serif;font-size:2rem;font-weight:700;color:var(--gold)}
+/* tecnologia */
+.tags{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tags span{background:#fff;border:1px solid var(--bd);padding:9px 20px;border-radius:999px;font-size:.95rem;color:var(--g1);font-weight:600;transition:.25s}
+.tags span:hover{background:var(--g1);color:var(--gold2);border-color:var(--g1)}
+/* novedades */
+.tag{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--gold);}
+details.rd{margin-top:16px}details.rd summary{cursor:pointer;font-weight:700;color:var(--g2)}
+.pdf{border-radius:10px;overflow:hidden;margin-top:12px;border:1px solid var(--bd)}
+.pdf .tb{display:flex;justify-content:space-between;background:var(--g1);color:#fff;padding:9px 14px;font-size:.82rem}
+.pg{background:#e9e3d3;padding:16px;max-height:420px;overflow:auto}
+.sh{background:#fff;max-width:620px;margin:0 auto 14px;padding:30px 34px;box-shadow:0 2px 8px rgba(0,0,0,.18);font-family:Georgia,serif;font-size:.95rem}
+.sh h4{margin:0 0 10px;color:var(--g1);font-size:1.1rem}.sh p{margin:0 0 10px}.sh ul{padding-left:20px;margin:0 0 10px}.sh .pn{text-align:center;font-size:.75rem;color:#888}
+/* contacto */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.info{background:linear-gradient(135deg,var(--g1),var(--g2));color:#e6f1ef;border-radius:18px;padding:38px}
+.info h3{font-size:1.6rem;margin:0 0 10px;color:#fff}.info b{color:var(--gold2)}
+form{display:grid;gap:14px}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--ink);font:inherit;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g3);box-shadow:0 0 0 3px rgba(42,157,143,.18)}
+footer{background:#082524;color:#b9d1ce;padding:44px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
+footer strong{color:var(--gold2);font-family:Georgia,serif;font-size:1.15rem}
+footer a:hover{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#inicio">Aurea<span>Data</span></a>
+<ul>
+<li><a href="#inicio">Inicio</a></li><li><a href="#empresa">Nosotros</a></li><li><a href="#servicios">Servicios</a></li>
+<li><a href="#tecnologia">Tecnología</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#contacto">Contacto</a></li>
+<li><a class="btn" href="#contacto">Cotizar</a></li>
+</ul></nav></div></header>
+
+<main>
+<div class="hero" id="inicio"><div class="wrap">
+<div>
+<div class="kick">Estadística · Ciencia de datos</div>
+<h1>El valor de sus datos, <em>convertido en decisiones</em></h1>
+<p>Análisis estadístico, modelos predictivos y redes neuronales con rigor científico para empresas, instituciones e investigadores.</p>
+<div class="cta"><a class="btn" href="#contacto">Solicitar cotización</a><a class="btn o" href="#servicios">Conocer servicios</a></div>
+<div class="stats"><div><b>+120</b><small>Proyectos</small></div><div><b>98%</b><small>Clientes satisfechos</small></div><div><b>6</b><small>Líneas de servicio</small></div></div>
+</div>
+<svg viewBox="0 0 420 320" aria-label="Gráfico estadístico">
+<rect x="10" y="10" width="400" height="300" rx="20" fill="#ffffff" fill-opacity=".07" stroke="#c9a24b" stroke-opacity=".5"/>
+<g stroke="#fff" stroke-opacity=".12"><line x1="40" y1="80" x2="390" y2="80"/><line x1="40" y1="140" x2="390" y2="140"/><line x1="40" y1="200" x2="390" y2="200"/><line x1="40" y1="260" x2="390" y2="260"/></g>
+<g fill="#2a9d8f"><rect x="60" y="180" width="38" height="80" rx="5"/><rect x="118" y="150" width="38" height="110" rx="5"/><rect x="176" y="120" width="38" height="140" rx="5"/><rect x="234" y="140" width="38" height="120" rx="5"/><rect x="292" y="90" width="38" height="170" rx="5"/><rect x="350" y="60" width="30" height="200" rx="5"/></g>
+<polyline points="79,165 137,135 195,100 253,120 311,70 365,42" fill="none" stroke="#e6c878" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#e6c878"><circle cx="79" cy="165" r="6"/><circle cx="137" cy="135" r="6"/><circle cx="195" cy="100" r="6"/><circle cx="253" cy="120" r="6"/><circle cx="311" cy="70" r="6"/><circle cx="365" cy="42" r="7"/></g>
+</svg>
+</div></div>
+
+<section id="empresa"><div class="wrap">
+<div class="title"><div class="kick">Quiénes somos</div><h2>Nuestra empresa</h2><i></i><p>Somos un equipo de estadísticos y científicos de datos que une el rigor metodológico con técnicas modernas de aprendizaje automático, para entregar resultados claros, confiables y útiles.</p></div>
+<div class="grid">
+<div class="card"><div class="ic">◎</div><h3>Misión</h3><p>Acercar el análisis avanzado de datos a organizaciones de todos los tamaños.</p></div>
+<div class="card"><div class="ic">✓</div><h3>Rigor</h3><p>Validación estadística, interpretación honesta y documentación completa de cada resultado.</p></div>
+<div class="card"><div class="ic">⚑</div><h3>Confidencialidad</h3><p>Sus datos se manejan bajo acuerdos de confidencialidad y buenas prácticas de seguridad.</p></div>
+</div>
+<div class="team"><h3>Nuestro equipo</h3><div class="tg">
+<div class="m"><div class="av"><img src="fotografia/imagen1.jpg" alt="Integrante 1"></div><h4>Integrante 1</h4><p>Directora · Estadística</p></div>
+<div class="m"><div class="av"><img src="fotografia/imagen2.jpg" alt="Integrante 2"></div><h4>Integrante 2</h4><p>Machine Learning</p></div>
+<div class="m"><div class="av"><img src="fotografia/imagen3.jpg" alt="Integrante 3"></div><h4>Integrante 3</h4><p>Redes Neuronales</p></div>
+<div class="m"><div class="av"><img src="fotografia/imagen4.jpg" alt="Integrante 4"></div><h4>Integrante 4</h4><p>Visualización y BI</p></div>
+</div></div></div></section>
+
+<section id="servicios" class="alt"><div class="wrap">
+<div class="title"><div class="kick">Qué hacemos</div><h2>Servicios</h2><i></i><p>Desde el análisis descriptivo hasta modelos predictivos con redes neuronales.</p></div>
+<div class="grid">
+<div class="card"><div class="ic">∑</div><h3>Análisis estadístico</h3><p>Estadística descriptiva e inferencial, pruebas de hipótesis, ANOVA y diseño de experimentos.</p></div>
+<div class="card"><div class="ic">⌁</div><h3>Modelos predictivos</h3><p>Regresión, Random Forest y Gradient Boosting para pronóstico y clasificación.</p></div>
+<div class="card"><div class="ic">❋</div><h3>Redes neuronales</h3><p>Perceptrones multicapa, CNN y LSTM para datos complejos.</p></div>
+<div class="card"><div class="ic">⏱</div><h3>Series de tiempo</h3><p>ARIMA, SARIMA y suavizamiento exponencial para pronósticos precisos.</p></div>
+<div class="card"><div class="ic">▦</div><h3>Segmentación</h3><p>K-means, clustering jerárquico y PCA para descubrir patrones ocultos.</p></div>
+<div class="card"><div class="ic">✎</div><h3>Asesoría de tesis</h3><p>Apoyo metodológico, análisis de datos y redacción de resultados.</p></div>
+</div>
+<div class="vids"><h3>Videos sobre nuestros servicios</h3><div class="vg">
+<a class="v" href="https://www.youtube.com/results?search_query=estadistica+inferencial+explicada" target="_blank" rel="noopener"><div class="th"><div class="pl">▶</div></div><b>Estadística inferencial</b><small>Ver video en YouTube</small></a>
+<a class="v" href="https://www.youtube.com/results?search_query=machine+learning+para+principiantes" target="_blank" rel="noopener"><div class="th"><div class="pl">▶</div></div><b>Machine Learning para principiantes</b><small>Ver video en YouTube</small></a>
+<a class="v" href="https://www.youtube.com/results?search_query=series+de+tiempo+pronostico" target="_blank" rel="noopener"><div class="th"><div class="pl">▶</div></div><b>Series de tiempo y pronósticos</b><small>Ver video en YouTube</small></a>
+</div></div></div></section>
+
+<section id="proceso"><div class="wrap">
+<div class="title"><div class="kick">Nuestro método</div><h2>Cómo trabajamos</h2><i></i><p>Un proceso transparente de principio a fin.</p></div>
+<div class="grid steps">
+<div class="card"><h3>Diagnóstico</h3><p>Entendemos su objetivo y revisamos la calidad de sus datos.</p></div>
+<div class="card"><h3>Preparación</h3><p>Limpieza, transformación e ingeniería de variables.</p></div>
+<div class="card"><h3>Modelado</h3><p>Comparamos modelos con validación cruzada.</p></div>
+<div class="card"><h3>Entrega</h3><p>Informe, visualizaciones y código reproducible.</p></div>
+</div></div></section>
+
+<section id="tecnologia" class="alt"><div class="wrap">
+<div class="title"><div class="kick">Herramientas</div><h2>Tecnología</h2><i></i><p>Trabajamos con herramientas estándar de la industria y la ciencia.</p></div>
+<div class="tags"><span>R</span><span>Python</span><span>Shiny</span><span>scikit-learn</span><span>TensorFlow</span><span>Keras</span><span>SPSS</span><span>GRETL</span><span>Power BI</span><span>SQL</span><span>MongoDB</span><span>Excel</span></div>
+<div class="vids"><h3>Videos de tecnología</h3><div class="vg">
+<a class="v" href="https://www.youtube.com/results?search_query=redes+neuronales+explicadas" target="_blank" rel="noopener"><div class="th"><div class="pl">▶</div></div><b>Redes neuronales explicadas</b><small>Ver video en YouTube</small></a>
+<a class="v" href="https://www.youtube.com/results?search_query=r+shiny+tutorial+espanol" target="_blank" rel="noopener"><div class="th"><div class="pl">▶</div></div><b>Dashboards con R Shiny</b><small>Ver video en YouTube</small></a>
+<a class="v" href="https://www.youtube.com/results?search_query=tensorflow+keras+tutorial+espanol" target="_blank" rel="noopener"><div class="th"><div class="pl">▶</div></div><b>TensorFlow y Keras</b><small>Ver video en YouTube</small></a>
+</div></div></div></section>
+
+<section id="novedades"><div class="wrap">
+<div class="title"><div class="kick">Lo último</div><h2>Novedades</h2><i></i><p>Compartimos nuestras innovaciones, guías y proyectos en ciencia de datos.</p></div>
+<div class="grid">
+<div class="card"><div class="tag">Servicio nuevo</div><h3>Pronóstico con redes LSTM</h3><p>Modelos de aprendizaje profundo para series de tiempo.</p>
+<details class="rd"><summary>📄 Leer documento (PDF)</summary><div class="pdf"><div class="tb"><span>pronostico-lstm.pdf</span><span>2 páginas</span></div><div class="pg">
+<div class="sh"><h4>Pronóstico con redes LSTM</h4><p>Las redes LSTM son un tipo de red neuronal recurrente que aprende dependencias en secuencias de datos, como ventas mensuales o demanda de energía.</p><p>A diferencia de ARIMA, pueden capturar relaciones no lineales y usar varias variables a la vez.</p><div class="pn">— 1 —</div></div>
+<div class="sh"><h4>¿Cuándo conviene usarlas?</h4><ul><li>Series con patrones complejos.</li><li>Suficientes observaciones históricas.</li><li>Necesidad de variables externas.</li></ul><p>Siempre comparamos contra modelos tradicionales para recomendar la opción más adecuada.</p><div class="pn">— 2 —</div></div>
+</div></div></details></div>
+<div class="card"><div class="tag">Guía</div><h3>¿Regresión o red neuronal?</h3><p>Cómo elegir el modelo según el tamaño y tipo de datos.</p>
+<details class="rd"><summary>📄 Leer documento (PDF)</summary><div class="pdf"><div class="tb"><span>regresion-o-red.pdf</span><span>2 páginas</span></div><div class="pg">
+<div class="sh"><h4>¿Regresión o red neuronal?</h4><p>La regresión es fácil de interpretar y funciona bien con pocos datos. Las redes neuronales son más flexibles, pero requieren más datos.</p><div class="pn">— 1 —</div></div>
+<div class="sh"><h4>Regla práctica</h4><ul><li>Pocos datos y explicar: regresión.</li><li>Datos tabulares medianos: Random Forest.</li><li>Muchos datos: redes neuronales.</li></ul><div class="pn">— 2 —</div></div>
+</div></div></details></div>
+<div class="card"><div class="tag">Taller</div><h3>Introducción a ML para empresas</h3><p>Capacitación práctica para equipos que inician en análisis de datos.</p>
+<details class="rd"><summary>📄 Leer documento (PDF)</summary><div class="pdf"><div class="tb"><span>taller-ml.pdf</span><span>2 páginas</span></div><div class="pg">
+<div class="sh"><h4>Taller: Introducción a ML</h4><p>Dirigido a equipos que desean usar sus datos para decidir mejor, sin experiencia previa en programación.</p><div class="pn">— 1 —</div></div>
+<div class="sh"><h4>Contenido</h4><ul><li>Estadística descriptiva.</li><li>Qué es machine learning.</li><li>Modelos predictivos.</li><li>Caso práctico.</li></ul><p>Para inscribirse, use el formulario de contacto.</p><div class="pn">— 2 —</div></div>
+</div></div></details></div>
+</div></div></section>
+
+<section id="contacto" class="alt"><div class="wrap">
+<div class="title"><div class="kick">Hablemos</div><h2>Contacto y cotización</h2><i></i></div>
+<div class="contact">
+<div class="info"><h3>Escríbanos</h3><p>Cuéntenos su proyecto y le responderemos con una propuesta personalizada.</p><p><b>Dirección:</b> Riobamba, Ecuador<br><b>Teléfono:</b> +593 000 000 000<br><b>Correo:</b> info@aureadata.com</p></div>
+<form id="f">
+<input id="n" placeholder="Nombre" required>
+<input id="e" type="email" placeholder="Correo electrónico" required>
+<select id="s"><option>Análisis estadístico</option><option>Modelos predictivos</option><option>Redes neuronales</option><option>Series de tiempo</option><option>Asesoría de tesis</option></select>
+<textarea id="m" rows="4" placeholder="Describa su proyecto" required></textarea>
+<button class="btn" type="submit">Enviar solicitud</button>
+</form></div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div><strong>AureaData</strong><br>Estadística y Ciencia de Datos</div>
+<div>Riobamba, Ecuador<br>+593 000 000 000<br>info@aureadata.com</div>
+<div><a href="#">Términos y condiciones</a><br><a href="#">Política de privacidad</a><br>© 2026 AureaData · Página elaborada por Yerika Ocampo</div>
+</div></footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();
+var b=encodeURIComponent('Nombre: '+n.value+'\nCorreo: '+e.value+'\nServicio: '+s.value+'\n\n'+m.value);
+location.href='mailto:info@aureadata.com?subject='+encodeURIComponent('Cotización: '+s.value)+'&body='+b;});
+</script>
+</body>
+</html>
